@@ -20,11 +20,14 @@ A responsive Spotify-inspired music player built using HTML, CSS, and JavaScript
 
 ## Live Demo
 
-(Add your deployed link here)
+https://spotify-clone-qjjz.vercel.app/
 
 ## Screenshots
 
-(Add project screenshots here)
+<img width="1248" height="603" alt="image" src="https://github.com/user-attachments/assets/9d22450c-2938-4fdf-868e-2363c35d98f4" />
+  <img width="2334" height="1228" alt="image" src="https://github.com/user-attachments/assets/9af5a6ed-ad7a-41b9-9fb3-6e2d15a8bb35" />
+
+
 
 ## Project Structure
 
