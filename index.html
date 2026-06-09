@@ -10,7 +10,7 @@
   <!-- Figtree Font (Spotify web player font vibe) -->
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="code.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -40,8 +40,8 @@
       </nav>
 
       <div class="sidebar-actions">
-        <button class="action-btn"><i class="fa-solid fa-plus"></i> Create Playlist</button>
-        <button class="action-btn liked-songs-btn"><i class="fa-solid fa-heart"></i> Liked Songs</button>
+        <button class="action-btn" id="create-playlist-btn"><i class="fa-solid fa-plus"></i> Create Playlist</button>
+        <button class="action-btn liked-songs-btn" id="liked-songs-btn-sidebar"><i class="fa-solid fa-heart"></i> Liked Songs</button>
       </div>
 
       <hr class="sidebar-divider">
@@ -85,58 +85,172 @@
       <!-- Dashboard Scrollable Body -->
       <div class="dashboard-body">
         
-        <!-- Welcome Greeting Panel -->
-        <section class="greeting-section">
-          <h2 id="greeting-text">Good Afternoon</h2>
-          
-          <!-- 6 Grid Item Tiles -->
-          <div class="greeting-grid" id="greeting-grid">
-            <!-- Rendered Dynamically via Javascript -->
-          </div>
-        </section>
+        <!-- ================= HOME VIEW ================= -->
+        <div id="home-view" class="view-section active-view">
+          <!-- Welcome Greeting Panel -->
+          <section class="greeting-section">
+            <h2 id="greeting-text">Good Afternoon</h2>
+            
+            <!-- 6 Grid Item Tiles -->
+            <div class="greeting-grid" id="greeting-grid">
+              <!-- Rendered Dynamically via Javascript -->
+            </div>
+          </section>
 
-        <!-- Recommended / Trending Section -->
-        <section class="section-container" id="trending-section">
-          <div class="section-title-bar">
-            <h2>Trending Tracks</h2>
-            <a href="#" class="see-all">Show all</a>
-          </div>
-          
-          <div class="songs-grid" id="songs-grid">
-            <!-- Rendered Dynamically via Javascript -->
-          </div>
-        </section>
+          <!-- Recommended / Trending Section -->
+          <section class="section-container" id="trending-section">
+            <div class="section-title-bar">
+              <h2>Trending Tracks</h2>
+              <a href="#" class="see-all">Show all</a>
+            </div>
+            
+            <div class="songs-grid" id="songs-grid">
+              <!-- Rendered Dynamically via Javascript -->
+            </div>
+          </section>
 
-        <!-- Favorite Artists Section -->
-        <section class="section-container" id="artists-section">
-          <div class="section-title-bar">
-            <h2>Popular Artists</h2>
-            <a href="#" class="see-all">Show all</a>
+          <!-- Favorite Artists Section -->
+          <section class="section-container" id="artists-section">
+            <div class="section-title-bar">
+              <h2>Popular Artists</h2>
+              <a href="#" class="see-all">Show all</a>
+            </div>
+            
+            <div class="artists-grid">
+              <div class="artist-card">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
+                <h3 class="artist-name">Justin Bieber</h3>
+                <p class="artist-role">Artist</p>
+              </div>
+              <div class="artist-card">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
+                <h3 class="artist-name">The Weeknd</h3>
+                <p class="artist-role">Artist</p>
+              </div>
+              <div class="artist-card">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
+                <h3 class="artist-name">Ed Sheeran</h3>
+                <p class="artist-role">Artist</p>
+              </div>
+              <div class="artist-card">
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
+                <h3 class="artist-name">Harry Styles</h3>
+                <p class="artist-role">Artist</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ================= SEARCH VIEW ================= -->
+        <div id="search-view" class="view-section" style="display: none;">
+          <!-- Search results header bar (when typing) -->
+          <div id="search-results-section" style="display: none; margin-bottom: 32px;">
+            <h2>Search Results</h2>
+            <div class="songs-grid" id="search-results-grid">
+              <!-- Rendered Dynamically via Javascript -->
+            </div>
           </div>
-          
-          <div class="artists-grid">
-            <div class="artist-card">
-              <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
-              <h3 class="artist-name">Justin Bieber</h3>
-              <p class="artist-role">Artist</p>
+
+          <section class="section-container" id="browse-all-section">
+            <h2>Browse All</h2>
+            <div class="category-grid">
+              <div class="category-card" style="background: linear-gradient(135deg, #e8115b, #bc13fe);">
+                <h3>Podcasts</h3>
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=150&auto=format&fit=crop" alt="Podcasts">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #1e3264, #a0c4ff);">
+                <h3>Made For You</h3>
+                <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=150&auto=format&fit=crop" alt="Made For You">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #7358ff, #bca0ff);">
+                <h3>New Releases</h3>
+                <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?q=80&w=150&auto=format&fit=crop" alt="New Releases">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #e1118c, #ff6b6b);">
+                <h3>Pop</h3>
+                <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=150&auto=format&fit=crop" alt="Pop">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #503750, #ba68c8);">
+                <h3>Hip-Hop</h3>
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=150&auto=format&fit=crop" alt="Hip-Hop">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #148a08, #66bb6a);">
+                <h3>Rock</h3>
+                <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?q=80&w=150&auto=format&fit=crop" alt="Rock">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #509bf5, #80deea);">
+                <h3>Charts</h3>
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=150&auto=format&fit=crop" alt="Charts">
+              </div>
+              <div class="category-card" style="background: linear-gradient(135deg, #7d4b32, #d7ccc8);">
+                <h3>Indie</h3>
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=150&auto=format&fit=crop" alt="Indie">
+              </div>
             </div>
-            <div class="artist-card">
-              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
-              <h3 class="artist-name">The Weeknd</h3>
-              <p class="artist-role">Artist</p>
+          </section>
+        </div>
+
+        <!-- ================= LIBRARY VIEW ================= -->
+        <div id="library-view" class="view-section" style="display: none;">
+          <section class="section-container">
+            <h2>Playlists</h2>
+            <div class="library-grid">
+              <!-- Liked Songs Banner Tile -->
+              <div class="liked-songs-large-card" id="liked-songs-library-card">
+                <div class="liked-card-inner">
+                  <div class="heart-icon-badge"><i class="fa-solid fa-heart"></i></div>
+                  <div class="liked-card-details">
+                    <h2 class="library-card-title">Liked Songs</h2>
+                    <p class="library-card-subtitle" id="liked-songs-count">0 liked songs</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Dynamic Playlist Grid -->
+              <div class="library-playlists-grid" id="library-playlists-grid">
+                <!-- User created playlists cards go here -->
+              </div>
             </div>
-            <div class="artist-card">
-              <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
-              <h3 class="artist-name">Ed Sheeran</h3>
-              <p class="artist-role">Artist</p>
+          </section>
+        </div>
+
+        <!-- ================= PLAYLIST DETAIL VIEW ================= -->
+        <div id="playlist-view" class="view-section" style="display: none;">
+          <div class="playlist-header-banner" id="playlist-banner">
+            <div class="playlist-header-cover" id="playlist-header-cover">
+              <div class="playlist-placeholder-cover"><i class="fa-solid fa-music"></i></div>
             </div>
-            <div class="artist-card">
-              <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=200&auto=format&fit=crop" alt="Artist Profile" class="artist-img">
-              <h3 class="artist-name">Harry Styles</h3>
-              <p class="artist-role">Artist</p>
+            <div class="playlist-header-info">
+              <span class="playlist-tag">PLAYLIST</span>
+              <h1 class="playlist-name-title" id="playlist-name-display">Liked Songs</h1>
+              <div class="playlist-metadata">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Vanshika" class="user-avatar-small">
+                <span class="playlist-owner">Vanshika Bansal</span>
+                <span class="playlist-dot">•</span>
+                <span class="playlist-track-count" id="playlist-tracks-count">0 songs</span>
+              </div>
             </div>
           </div>
-        </section>
+
+          <div class="playlist-action-bar">
+            <button class="playlist-play-btn" id="playlist-action-play" title="Play Playlist">
+              <i class="fa-solid fa-play"></i>
+            </button>
+          </div>
+
+          <div class="playlist-tracks-table">
+            <div class="table-header-row">
+              <span class="col-number">#</span>
+              <span class="col-title">Title</span>
+              <span class="col-album">Album</span>
+              <span class="col-duration"><i class="fa-regular fa-clock"></i></span>
+            </div>
+            <hr class="table-divider">
+            <div class="table-body-rows" id="playlist-tracks-list">
+              <!-- Dynamically populated via script.js -->
+            </div>
+          </div>
+        </div>
 
       </div>
     </main>
@@ -192,6 +306,31 @@
 
   <!-- Audio Element -->
   <audio id="audio-player" style="display: none;"></audio>
+
+  <!-- Create Playlist Modal -->
+  <div class="modal-overlay" id="create-playlist-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Playlist</h2>
+        <button class="close-modal-btn" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form-group">
+          <label for="playlist-name-input">Playlist Name</label>
+          <input type="text" id="playlist-name-input" placeholder="My Playlist" maxlength="32">
+        </div>
+        <button class="modal-submit-btn" id="create-playlist-submit">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to Playlist Context Dropdown Menu -->
+  <div class="context-menu" id="add-to-playlist-menu" style="display: none;">
+    <div class="context-menu-title">Add to Playlist</div>
+    <ul class="context-menu-options" id="context-playlist-list">
+      <!-- Options rendered dynamically -->
+    </ul>
+  </div>
 
   <!-- Core JavaScript Controller -->
   <script src="script.js"></script>
